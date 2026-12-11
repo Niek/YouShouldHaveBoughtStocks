@@ -27,7 +27,7 @@ companies:
     date: 2002-05-23
     price: 15.0
     currentprice: 59.99
-    splits: 14 # https://www.stocksplithistory.com/?symbol=NFLX
+    splits: 140 # https://www.stocksplithistory.com/?symbol=NFLX
   - name: Google / Alphabet
     icon: fa-brands fa-google
     ticker: NASDAQ:GOOGL
@@ -48,7 +48,7 @@ companies:
     date: 1999-01-22
     price: 12.0
     currentprice: 125.57
-    splits: 48 # https://www.stocksplithistory.com/?symbol=NVDA
+    splits: 480 # https://www.stocksplithistory.com/?symbol=NVDA
   - name: Shopify
     icon: fa-brands fa-shopify
     ticker: NASDAQ:SHOP
