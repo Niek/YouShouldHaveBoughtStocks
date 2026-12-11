@@ -1,5 +1,12 @@
 ---
 companies:
+  - name: Apple
+    icon: fa-brands fa-apple
+    ticker: NASDAQ:AAPL
+    date: 1980-12-12
+    price: 22.0
+    currentprice: 341.43
+    splits: 224 # https://investor.apple.com/faq/
   - name: Microsoft
     icon: fa-brands fa-microsoft
     ticker: NASDAQ:MSFT
@@ -42,13 +49,13 @@ companies:
     price: 12.0
     currentprice: 132.82
     splits: 48 # https://www.stocksplithistory.com/?symbol=NVDA
-  - name: Alibaba
-    icon: fa-solid fa-shopping-cart
-    ticker: NYSE:BABA
-    date: 2014-09-18
-    price: 68.0
-    currentprice: 87.55
-    splits: 1 # https://www.stocksplithistory.com/?symbol=BABA
+  - name: Shopify
+    icon: fa-brands fa-shopify
+    ticker: NASDAQ:SHOP
+    date: 2015-05-21
+    price: 17.0
+    currentprice: 146.20
+    splits: 10 # https://www.shopify.com/investors/investor-faqs
   - name: Tesla
     icon: fa-solid fa-charging-station
     ticker: NASDAQ:TSLA
