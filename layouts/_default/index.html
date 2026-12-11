@@ -37,7 +37,12 @@
 			</h1>
 			<h3 class="subtitle">What would have happened if you bought stocks at the time these tech companies IPOed? Instead of spending $1,000 at their
 				products or services, you could have invested in shares.</h3>
-			{{ range where (sort .Params.companies "date") ".currentprice" "!=" nil }}
+			{{ $companies := slice }}
+			{{ range where .Params.companies ".currentprice" "!=" nil }}
+				{{ $gain := mul (div (sub (mul .currentprice .splits) .price) .price) 100 }}
+				{{ $companies = $companies | append (merge . (dict "gain" $gain)) }}
+			{{ end }}
+			{{ range sort $companies "gain" "desc" }}
 			<div class="card">
 				<header class="card-header">
 					<p class="card-header-title is-size-5">
@@ -74,7 +79,7 @@
 						<div class="level-item has-text-centered">
 							<div>
 								<p class="heading">Gain</p>
-								<p class="title has-text-success">+{{ lang.FormatNumberCustom 0 (mul (div (sub (mul .currentprice .splits) .price) .price) 100) }}%</p>
+								<p class="title has-text-success">+{{ lang.FormatNumberCustom 0 .gain }}%</p>
 							</div>
 						</div>
 					</nav>
@@ -82,7 +87,7 @@
 				<footer class="card-footer-item">
 					<span class="subtitle">If you would have invested $1,000 in {{ .ticker }} at IPO date, you would have made
 						<strong>${{ lang.FormatNumberCustom 0 (mul (div (mul .currentprice .splits) .price) 1000) }}</strong> to date. That is on average
-						<strong>{{ lang.FormatNumberCustom 0 (div (mul (div (sub (mul .currentprice .splits) .price) .price) 100) (div (now.Sub (time .date)).Hours 8760)) }}%</strong>
+						<strong>{{ lang.FormatNumberCustom 0 (div .gain (div (now.Sub (time .date)).Hours 8760)) }}%</strong>
 						per
 						year.</span>
 				</footer>
