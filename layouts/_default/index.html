@@ -43,6 +43,9 @@
 				{{ $companies = $companies | append (merge . (dict "gain" $gain)) }}
 			{{ end }}
 			{{ range sort $companies "gain" "desc" }}
+			{{ $valueMultiple := div (mul .currentprice .splits) .price }}
+			{{ $years := div (now.Sub (time .date)).Hours 8760 }}
+			{{ $cagr := mul (sub (math.Pow $valueMultiple (div 1.0 $years)) 1) 100 }}
 			<div class="card">
 				<header class="card-header">
 					<p class="card-header-title is-size-5">
@@ -86,10 +89,10 @@
 				</div>
 				<footer class="card-footer-item">
 					<span class="subtitle">If you would have invested $1,000 in {{ .ticker }} at IPO date, you would have made
-						<strong>${{ lang.FormatNumberCustom 0 (mul (div (mul .currentprice .splits) .price) 1000) }}</strong> to date. That is on average
-						<strong>{{ lang.FormatNumberCustom 0 (div .gain (div (now.Sub (time .date)).Hours 8760)) }}%</strong>
+						<strong>${{ lang.FormatNumberCustom 0 (mul $valueMultiple 1000) }}</strong> to date. That is on average
+						<strong>{{ lang.FormatNumberCustom 0 $cagr }}%</strong>
 						per
-						year.</span>
+						year, compounded.</span>
 				</footer>
 			</div>
 			{{ end }}
