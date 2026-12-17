@@ -1,21 +1,30 @@
 name: update prices
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: 1 * * * * # Every hour
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Update prices + commit
+      - name: Update prices
+        env:
+          TICKER_USERNAME: ${{ secrets.TICKER_USERNAME }}
+          TICKER_PASSWORD: ${{ secrets.TICKER_PASSWORD }}
+        run: ./update-data.sh
+
+      - name: Commit price changes
         run: |
-          ./update-data.sh
           git config --local user.email "niek@github.com"
           git config --local user.name "Niek"
-          /bin/bash -c 'if [ ! -z "$(git status -s content/_index.md)" ]; then git commit -m "Updated price data" -a; fi'
+          if ! git diff --quiet -- content/_index.md; then
+            git commit -m "Updated price data" -- content/_index.md
+          fi
 
       - name: Push changes
         uses: ad-m/github-push-action@v1

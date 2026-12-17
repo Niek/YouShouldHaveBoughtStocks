@@ -1,27 +1,23 @@
 #!/bin/bash
 
-# Google Finance redirects clients without a browser user agent to /finance/unsupported
-ua='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36'
+: "${TICKER_USERNAME:?TICKER_USERNAME is required}"
+: "${TICKER_PASSWORD:?TICKER_PASSWORD is required}"
+
 data_file=content/_index.md
 tickers=$(grep "ticker: " "$data_file" | cut -d" " -f6)
 edits=()
 
 fetch_price() {
   local ticker=$1
-  local exchange=${ticker%%:*}
-  local symbol=${ticker#*:}
-  local price_pattern quote price attempt
-  # The quote page embeds its data as JSON: ["MSFT","NASDAQ"],"Microsoft Corp",0,"USD",[487.2,...
-  price_pattern="\[\"${symbol}\",\"${exchange}\"\],\"[^\"]*\",[0-9]+,\"[A-Z]+\",\[([0-9]+(\.[0-9]+)?)(,|\])"
+  local stock="${ticker%%:*}: ${ticker#*:}"
+  local price attempt
 
   for attempt in 1 2 3; do
-    if quote=$(curl -fsSL --max-time 15 -A "$ua" "https://www.google.com/finance/quote/${symbol}:${exchange}") \
-      && [[ "$quote" =~ $price_pattern ]]; then
-      price=${BASH_REMATCH[1]}
-      if [[ "$price" =~ [1-9] ]]; then
-        printf '%s\n' "$price"
-        return 0
-      fi
+    if price=$(curl -fsS --max-time 15 -u "$TICKER_USERNAME:$TICKER_PASSWORD" \
+      -G --data-urlencode "stock=$stock" 'https://nivadema.com/ticker.php') \
+      && [[ "$price" =~ ^[0-9]+(\.[0-9]+)?$ && "$price" =~ [1-9] ]]; then
+      printf '%s\n' "$price"
+      return 0
     fi
     echo "No valid price for ${ticker} (attempt ${attempt}/3)." >&2
     if [[ "$attempt" -lt 3 ]]; then sleep 2; fi
