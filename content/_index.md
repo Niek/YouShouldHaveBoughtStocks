@@ -19,7 +19,7 @@ companies:
     ticker: NASDAQ:AMZN
     date: 1997-05-15
     price: 18.0
-    currentprice: 266.50
+    currentprice: 266.52
     splits: 240 # https://www.stocksplithistory.com/?symbol=AMZN
   - name: Netflix
     icon: fa-solid fa-film
@@ -47,7 +47,7 @@ companies:
     ticker: NASDAQ:NVDA
     date: 1999-01-22
     price: 12.0
-    currentprice: 140.98
+    currentprice: 140.94
     splits: 480 # https://www.stocksplithistory.com/?symbol=NVDA
   - name: Shopify
     icon: fa-brands fa-shopify
@@ -61,6 +61,6 @@ companies:
     ticker: NASDAQ:TSLA
     date: 2010-06-29
     price: 17.0
-    currentprice: 394.50
+    currentprice: 393.00
     splits: 15 # https://www.stocksplithistory.com/?symbol=TSLA
 ---
