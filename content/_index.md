@@ -5,7 +5,7 @@ companies:
     ticker: NASDAQ:AAPL
     date: 1980-12-12
     price: 22.0
-    currentprice: 339.58
+    currentprice: 339.00
     splits: 224 # https://investor.apple.com/faq/
   - name: Microsoft
     icon: fa-brands fa-microsoft
@@ -33,21 +33,21 @@ companies:
     ticker: NASDAQ:GOOGL
     date: 2004-08-19
     price: 85.0
-    currentprice: 285.95
+    currentprice: 285.99
     splits: 39.96 # https://www.stocksplithistory.com/?symbol=GOOGL
   - name: Facebook / Meta
     icon: fa-brands fa-facebook-square
     ticker: NASDAQ:META
     date: 2012-05-18
     price: 38.0
-    currentprice: 715.20
+    currentprice: 714.10
     splits: 1 # https://www.stocksplithistory.com/?symbol=META
   - name: NVIDIA
     icon: fa-solid fa-gamepad
     ticker: NASDAQ:NVDA
     date: 1999-01-22
     price: 12.0
-    currentprice: 140.38
+    currentprice: 140.20
     splits: 480 # https://www.stocksplithistory.com/?symbol=NVDA
   - name: Shopify
     icon: fa-brands fa-shopify
@@ -61,6 +61,6 @@ companies:
     ticker: NASDAQ:TSLA
     date: 2010-06-29
     price: 17.0
-    currentprice: 391.70
+    currentprice: 391.50
     splits: 15 # https://www.stocksplithistory.com/?symbol=TSLA
 ---
