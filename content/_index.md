@@ -19,14 +19,14 @@ companies:
     ticker: NASDAQ:AMZN
     date: 1997-05-15
     price: 18.0
-    currentprice: 273.24
+    currentprice: 273.90
     splits: 240 # https://www.stocksplithistory.com/?symbol=AMZN
   - name: Netflix
     icon: fa-solid fa-film
     ticker: NASDAQ:NFLX
     date: 2002-05-23
     price: 15.0
-    currentprice: 64.75
+    currentprice: 65.50
     splits: 140 # https://www.stocksplithistory.com/?symbol=NFLX
   - name: Google / Alphabet
     icon: fa-brands fa-google
@@ -40,14 +40,14 @@ companies:
     ticker: NASDAQ:META
     date: 2012-05-18
     price: 38.0
-    currentprice: 730.22
+    currentprice: 736.25
     splits: 1 # https://www.stocksplithistory.com/?symbol=META
   - name: NVIDIA
     icon: fa-solid fa-gamepad
     ticker: NASDAQ:NVDA
     date: 1999-01-22
     price: 12.0
-    currentprice: 140.81
+    currentprice: 140.86
     splits: 480 # https://www.stocksplithistory.com/?symbol=NVDA
   - name: Shopify
     icon: fa-brands fa-shopify
@@ -61,6 +61,6 @@ companies:
     ticker: NASDAQ:TSLA
     date: 2010-06-29
     price: 17.0
-    currentprice: 394.02
+    currentprice: 392.14
     splits: 15 # https://www.stocksplithistory.com/?symbol=TSLA
 ---
